@@ -1223,3 +1223,27 @@ footer .footer-brand .footer-logo{width:145px!important}
     margin:2px 0!important;
   }
 }
+
+
+/* Colorful, compact icons for the main navigation */
+#mainNav a:not(.nav-profile-link)::before{
+  display:inline-block;
+  margin-right:6px;
+  font-size:14px;
+  line-height:1;
+  vertical-align:-1px;
+}
+#mainNav a[href="index.html"]::before{content:"⌂";color:#15966b}
+#mainNav a[href="#jobs"]::before,
+#mainNav a[href="index.html#jobs"]::before{content:"▣";color:#0878c9}
+#mainNav a[href="#categories"]::before,
+#mainNav a[href="index.html#categories"]::before{content:"▦";color:#8054c7}
+#mainNav a[href="#about"]::before,
+#mainNav a[href="index.html#about"]::before{content:"ⓘ";color:#e18a20}
+#mainNav a[href="#contact"]::before{content:"✉";color:#d94f75}
+#mainNav a[href="candidate.html"]::before{content:"▤";color:#159b91}
+#mainNav a.nav-profile-link{display:inline-flex;align-items:center;gap:5px}
+#mainNav a.nav-profile-link #authNavPlaceholder{color:#0878c9}
+@media(max-width:760px){
+  #mainNav a:not(.nav-profile-link)::before{font-size:15px;margin-right:8px}
+}
