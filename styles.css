@@ -1726,3 +1726,164 @@ body{
 .detail-layout{
   background:#eaf1e9!important;
 }
+
+
+/* Visual polish: add gentle depth to the shared header without changing its layout */
+.site-header{
+  background:linear-gradient(112deg,#ffffff 0%,#f8fcf7 48%,#edf6ed 100%)!important;
+  border-bottom:1px solid #cbdccf!important;
+  box-shadow:0 5px 22px #173f2b14!important;
+  position:sticky;
+}
+.site-header::before{
+  content:"";
+  display:block;
+  height:4px;
+  background:linear-gradient(90deg,#087b5a 0%,#42bd8b 48%,#d4a64b 100%);
+}
+.site-header .nav-wrap{
+  background:radial-gradient(ellipse at 50% 0%,#ffffffa8 0%,#ffffff00 68%);
+}
+@media(max-width:760px){
+  .site-header::before{height:3px}
+  .site-header .nav-wrap{background:linear-gradient(100deg,#ffffffb8,#eff7efb8)}
+}
+
+/* Rebalance the homepage footer so every column has a clear purpose */
+footer{
+  background:
+    radial-gradient(ellipse at 12% 0%,#1b5870 0%,#1b587000 42%),
+    linear-gradient(125deg,#082c4d 0%,#0b3857 58%,#07334a 100%)!important;
+  border-top:4px solid #39b98a;
+}
+.footer-grid{
+  grid-template-columns:1.25fr .85fr .85fr 1fr!important;
+  align-items:start!important;
+  gap:clamp(22px,3vw,42px)!important;
+  padding-top:8px!important;
+  padding-bottom:28px!important;
+}
+.footer-brand-block{
+  min-width:0;
+  padding:8px 16px 12px 0;
+  border-right:1px solid #ffffff20;
+}
+.footer-brand-block::after{
+  content:"Connecting young people with trusted opportunities and a brighter future.";
+  display:block;
+  max-width:245px;
+  margin-top:13px;
+  color:#b9cfdf;
+  font-size:12px;
+  line-height:1.75;
+}
+.footer-grid>div:not(.footer-brand-block){
+  padding-top:10px;
+}
+.footer-grid h4{
+  position:relative;
+  display:inline-block;
+  margin-bottom:16px!important;
+  padding-bottom:8px;
+  letter-spacing:.25px;
+}
+.footer-grid h4::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:0;
+  width:34px;
+  height:2px;
+  border-radius:2px;
+  background:#49c99e;
+}
+.footer-grid a{
+  transition:color .18s ease,transform .18s ease;
+}
+.footer-grid a:hover{
+  color:#ffffff!important;
+  transform:translateX(3px);
+}
+.footer-grid .social-links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+}
+.footer-grid .social-links a{
+  display:grid;
+  place-items:center;
+  width:34px;
+  height:34px;
+  margin:2px 0;
+  border:1px solid #ffffff35;
+  border-radius:50%;
+  background:#ffffff10;
+  color:#eaf5f3;
+  font-size:15px;
+}
+.footer-grid .social-links a:hover{
+  background:#39b98a;
+  border-color:#39b98a;
+  transform:translateY(-2px);
+}
+.footer-purpose-disclaimer{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  padding-top:20px!important;
+  padding-bottom:20px;
+  border-top:1px solid #ffffff20;
+}
+.footer-purpose-disclaimer section{
+  min-width:0;
+  padding:15px 18px;
+  border:1px solid #ffffff1c;
+  border-radius:13px;
+  background:#ffffff08;
+}
+.footer-purpose-disclaimer h4{
+  margin:0 0 7px;
+  color:#ffffff;
+  font-size:12px;
+  letter-spacing:.35px;
+}
+.footer-purpose-disclaimer p,
+.footer-purpose-disclaimer li{
+  color:#c0d2df;
+  font-size:11px;
+  line-height:1.7;
+}
+.footer-purpose-disclaimer p{margin:0 0 8px}
+.footer-purpose-disclaimer .full-disclaimer{margin-top:8px}
+.footer-purpose-disclaimer summary{color:#78dfb9;font-size:11px;cursor:pointer}
+@media(max-width:900px){
+  .footer-grid{grid-template-columns:1.2fr 1fr!important;gap:20px 28px!important}
+  .footer-brand-block{border-right:0;border-bottom:1px solid #ffffff20;padding-bottom:16px}
+  .footer-purpose-disclaimer{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){
+  .footer-grid{
+    grid-template-columns:1fr 1fr!important;
+    gap:18px 16px!important;
+    padding-top:0!important;
+    padding-bottom:20px!important;
+  }
+  .footer-brand-block{
+    grid-column:1/-1;
+    padding:0 0 14px;
+    text-align:center;
+  }
+  .footer-brand-block .footer-brand{justify-content:center}
+  .footer-brand-block::after{max-width:290px;margin:8px auto 0}
+  .footer-grid>div:not(.footer-brand-block){padding-top:2px}
+  .footer-grid h4{margin-bottom:10px!important}
+  .footer-grid a{font-size:11px}
+  .footer-purpose-disclaimer{
+    grid-template-columns:1fr;
+    gap:10px;
+    padding-top:15px!important;
+    padding-bottom:15px;
+  }
+  .footer-purpose-disclaimer section{padding:12px 13px}
+  .copyright{line-height:1.7}
+}
