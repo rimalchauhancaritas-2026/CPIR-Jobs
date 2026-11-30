@@ -1663,3 +1663,31 @@ footer .footer-brand .footer-logo{width:145px!important}
     white-space:nowrap;
   }
 }
+
+
+/* Mobile hero: give the Archbishop portrait its own clear space below the guidance card */
+@media(max-width:760px){
+  .hero{
+    padding-bottom:190px!important;
+  }
+  .hero-archbishop-photo{
+    left:12px!important;
+    right:auto!important;
+    bottom:0!important;
+    top:auto!important;
+    transform:none!important;
+    width:145px!important;
+    height:185px!important;
+    max-height:185px!important;
+    object-fit:contain!important;
+    object-position:center bottom!important;
+    opacity:1!important;
+    z-index:0!important;
+    -webkit-mask-image:none!important;
+    mask-image:none!important;
+  }
+  .hero-inner{
+    position:relative!important;
+    z-index:1!important;
+  }
+}
