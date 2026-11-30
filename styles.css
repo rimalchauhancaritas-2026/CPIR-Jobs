@@ -1391,3 +1391,47 @@ footer .footer-brand .footer-logo{width:145px!important}
   #mainNav .nav-profile-link{border-top:1px solid #edf2f7;margin-top:4px;padding-top:10px}
   .hero{position:relative;z-index:1}
 }
+
+
+/* Mobile header: Caritas identity left, Diocese emblem beside menu on right */
+@media(max-width:760px){
+  .nav-wrap{
+    flex-wrap:nowrap!important;
+    justify-content:space-between!important;
+    gap:6px!important;
+  }
+  .nav-wrap>.brand{
+    order:0!important;
+    flex:1 1 auto!important;
+    min-width:0!important;
+    max-width:none!important;
+    gap:8px!important;
+  }
+  .nav-wrap>.brand .caritas-logo{
+    width:68px!important;
+    max-width:68px!important;
+    flex:0 0 68px!important;
+  }
+  .nav-wrap>.brand .brand-copy strong{
+    font-size:14px!important;
+    line-height:1.15!important;
+  }
+  .nav-wrap>.brand .brand-copy small{
+    font-size:10px!important;
+    line-height:1.2!important;
+  }
+  .nav-wrap>.diocese-header-mark{
+    order:1!important;
+    width:46px!important;
+    height:46px!important;
+    flex:0 0 46px!important;
+    margin:0 2px 0 4px!important;
+  }
+  .nav-wrap>.menu-btn{
+    order:2!important;
+    flex:0 0 42px!important;
+    width:42px!important;
+    height:42px!important;
+    margin:0!important;
+  }
+}
