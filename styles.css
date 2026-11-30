@@ -1247,3 +1247,147 @@ footer .footer-brand .footer-logo{width:145px!important}
 @media(max-width:760px){
   #mainNav a:not(.nav-profile-link)::before{font-size:15px;margin-right:8px}
 }
+
+
+/* Android mobile header refinement: Diocese mark first, brand second, menu last */
+#mainNav a:not(.nav-profile-link)::before{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:30px;
+  height:30px;
+  flex:0 0 30px;
+  margin-right:10px;
+  border-radius:10px;
+  font-size:17px;
+  line-height:1;
+  vertical-align:middle;
+  background:#edf5fb;
+  box-shadow:inset 0 0 0 1px #ffffffa8;
+}
+#mainNav a[href="index.html"]::before{content:"⌂";color:#fff;background:linear-gradient(145deg,#21b889,#087c62)}
+#mainNav a[href="#jobs"],#mainNav a[href="index.html#jobs"]{--nav-icon-bg:linear-gradient(145deg,#36a2f5,#0866c5)}
+#mainNav a[href="#jobs"]::before,#mainNav a[href="index.html#jobs"]::before{content:"💼";background:var(--nav-icon-bg)}
+#mainNav a[href="#categories"],#mainNav a[href="index.html#categories"]{--nav-icon-bg:linear-gradient(145deg,#a47aef,#7040c6)}
+#mainNav a[href="#categories"]::before,#mainNav a[href="index.html#categories"]::before{content:"▦";color:#fff;background:var(--nav-icon-bg)}
+#mainNav a[href="#about"],#mainNav a[href="index.html#about"]{--nav-icon-bg:linear-gradient(145deg,#ffb34d,#df7911)}
+#mainNav a[href="#about"]::before,#mainNav a[href="index.html#about"]::before{content:"✦";color:#fff;background:var(--nav-icon-bg)}
+#mainNav a[href="#contact"]{--nav-icon-bg:linear-gradient(145deg,#f17eae,#ce3679)}
+#mainNav a[href="#contact"]::before{content:"✉";color:#fff;background:var(--nav-icon-bg)}
+#mainNav a[href="candidate.html"]{--nav-icon-bg:linear-gradient(145deg,#39c9bd,#087f83)}
+#mainNav a[href="candidate.html"]::before{content:"▤";color:#fff;background:var(--nav-icon-bg)}
+@media(max-width:760px){
+  .site-header{position:relative;z-index:50}
+  .nav-wrap{
+    position:relative;
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:7px;
+    min-height:68px;
+    padding-top:7px;
+    padding-bottom:7px;
+  }
+  .nav-wrap>.diocese-header-mark{
+    order:0;
+    width:46px!important;
+    height:46px!important;
+    flex:0 0 46px!important;
+    margin:0!important;
+  }
+  .nav-wrap>.brand{
+    order:1;
+    display:flex;
+    flex:1 1 0;
+    min-width:0;
+    max-width:none;
+    gap:7px;
+    margin:0;
+  }
+  .nav-wrap>.brand .caritas-logo{
+    width:54px!important;
+    max-width:54px!important;
+    height:auto;
+    flex:0 0 54px;
+  }
+  .nav-wrap>.brand .brand-copy{min-width:0;white-space:normal}
+  .nav-wrap>.brand .brand-copy strong{
+    font-size:12px!important;
+    line-height:1.15;
+    white-space:normal;
+    letter-spacing:-.2px;
+  }
+  .nav-wrap>.brand .brand-copy small{font-size:9px!important;line-height:1.2}
+  .nav-wrap>.menu-btn{
+    order:2;
+    display:grid;
+    place-items:center;
+    flex:0 0 42px;
+    width:42px;
+    height:42px;
+    margin:0!important;
+    padding:0;
+    border:1px solid #d8e6f1;
+    border-radius:12px;
+    color:#083b66;
+    background:linear-gradient(145deg,#f4f9fd,#e5f0f8);
+    box-shadow:0 3px 10px #0b355214;
+    font-size:25px;
+    line-height:1;
+  }
+  .nav-wrap>.menu-btn:active{transform:scale(.96)}
+  .nav-wrap>#mainNav{
+    order:3;
+    position:absolute;
+    top:100%;
+    left:0;
+    right:0;
+    z-index:60;
+    display:none;
+    flex:0 0 100%;
+    width:100%;
+    max-width:none;
+    max-height:min(72vh,520px);
+    overflow-y:auto;
+    padding:9px 12px 12px;
+    margin:0;
+    flex-direction:column;
+    align-items:stretch;
+    gap:4px;
+    white-space:normal;
+    background:#fff;
+    border:1px solid #dce8f2;
+    border-top:3px solid #19a77d;
+    border-radius:0 0 15px 15px;
+    box-shadow:0 16px 30px #082f5530;
+  }
+  .nav-wrap>#mainNav.open{display:flex}
+  #mainNav a,#mainNav a.nav-profile-link{
+    display:flex;
+    align-items:center;
+    min-height:48px;
+    width:100%;
+    padding:7px 9px;
+    margin:0;
+    gap:9px;
+    border:0;
+    border-radius:10px;
+    color:#173c5d;
+    font-size:14px;
+    font-weight:750;
+    text-align:left;
+  }
+  #mainNav a:hover,#mainNav a.active{background:#f0f7fc;color:#075b9d}
+  #mainNav a:not(.nav-profile-link)::before{
+    width:34px;
+    height:34px;
+    flex-basis:34px;
+    margin-right:3px;
+    border-radius:11px;
+    font-size:18px;
+  }
+  #mainNav .nav-admin{display:flex!important;justify-content:center;margin:5px 0;padding:11px!important}
+  #mainNav .nav-profile-link{border-top:1px solid #edf2f7;margin-top:4px;padding-top:10px}
+  .hero{position:relative;z-index:1}
+}
