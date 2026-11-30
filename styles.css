@@ -1707,3 +1707,22 @@ body{
 .candidate-page{
   background:#edf2f7!important;
 }
+
+
+/* Experimental theme 2: soft sage green across all portal page backgrounds */
+:root{
+  --pale:#eaf1e9;
+  --line:#dce7dc;
+}
+body{
+  background:#eaf1e9!important;
+}
+.categories-section,
+.jobs-section,
+.about,
+.youth-community-section,
+.candidate-page,
+.admin-page,
+.detail-layout{
+  background:#eaf1e9!important;
+}
