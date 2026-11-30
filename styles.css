@@ -1691,3 +1691,19 @@ footer .footer-brand .footer-logo{width:145px!important}
     z-index:1!important;
   }
 }
+
+
+/* Experimental theme: cool light blue page backgrounds, preserving white cards and branded areas */
+:root{
+  --pale:#edf2f7;
+  --line:#dce5ee;
+}
+body{
+  background:#edf2f7!important;
+}
+.jobs-section,
+.about,
+.admin-page,
+.candidate-page{
+  background:#edf2f7!important;
+}
