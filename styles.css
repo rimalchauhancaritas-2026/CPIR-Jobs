@@ -1058,3 +1058,23 @@ body.disclaimer-open{overflow:hidden}
   .nav-wrap>.brand .brand-copy strong{font-size:15px!important;line-height:1.15!important}
   .nav-wrap>.brand .brand-copy small{font-size:11px!important;line-height:1.25!important}
 }
+
+
+/* Center the Caritas identity text in the space between the logo and navigation */
+@media(min-width:761px){
+  .nav-wrap>.brand{
+    flex:1 1 auto!important;
+    min-width:0!important;
+  }
+  .nav-wrap>.brand .brand-copy{
+    flex:0 1 auto!important;
+    margin-left:auto!important;
+    margin-right:auto!important;
+    text-align:center!important;
+    align-items:center!important;
+  }
+  .nav-wrap>#mainNav{
+    flex:0 1 auto!important;
+    margin-left:0!important;
+  }
+}
