@@ -1098,3 +1098,31 @@ body.disclaimer-open{overflow:hidden}
 /* Use the transparent official Caritas PNG consistently, including on the dark footer. */
 .caritas-logo{object-fit:contain}
 .footer-logo{filter:brightness(0) invert(1)!important;background:transparent!important;padding:0!important;border-radius:0!important;object-fit:contain;max-height:82px}
+
+
+/* Fix homepage footer logo contrast: keep the blue-and-black PNG on a white backing. */
+footer .footer-brand{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  width:max-content!important;
+  max-width:100%!important;
+  padding:8px 12px!important;
+  background:#fff!important;
+  border-radius:10px!important;
+}
+footer .footer-brand .footer-logo{
+  display:block!important;
+  width:160px!important;
+  max-width:100%!important;
+  height:auto!important;
+  max-height:none!important;
+  padding:0!important;
+  background:transparent!important;
+  border-radius:0!important;
+  filter:none!important;
+  object-fit:contain!important;
+}
+@media(max-width:760px){
+  footer .footer-brand .footer-logo{width:135px!important}
+}
