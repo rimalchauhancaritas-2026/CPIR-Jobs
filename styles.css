@@ -1634,3 +1634,32 @@ footer .footer-brand .footer-logo{width:145px!important}
     height:46px!important;
   }
 }
+
+
+/* Keep the Caritas name and location centered in the mobile header on every page */
+@media(max-width:760px){
+  .nav-wrap{position:relative!important}
+  .nav-wrap>.brand .brand-copy{
+    position:absolute!important;
+    left:50%!important;
+    top:50%!important;
+    transform:translate(-50%,-50%)!important;
+    display:flex!important;
+    flex:0 0 auto!important;
+    flex-direction:column!important;
+    align-items:center!important;
+    justify-content:center!important;
+    width:max-content!important;
+    max-width:calc(100vw - 190px)!important;
+    margin:0!important;
+    text-align:center!important;
+    white-space:normal!important;
+    z-index:1;
+  }
+  .nav-wrap>.brand .brand-copy strong,
+  .nav-wrap>.brand .brand-copy small{
+    width:100%;
+    text-align:center!important;
+    white-space:nowrap;
+  }
+}
