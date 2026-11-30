@@ -1126,3 +1126,16 @@ footer .footer-brand .footer-logo{
 @media(max-width:760px){
   footer .footer-brand .footer-logo{width:135px!important}
 }
+
+
+/* Slightly extend the Archbishop portrait upward while keeping its bottom aligned */
+@media(min-width:761px){
+  .hero-archbishop-photo{
+    height:clamp(390px,36vw,455px)!important;
+  }
+}
+@media(max-width:760px){
+  .hero-archbishop-photo{
+    height:220px!important;
+  }
+}
