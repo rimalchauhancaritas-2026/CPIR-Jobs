@@ -1558,3 +1558,79 @@ footer .footer-brand .footer-logo{width:145px!important}
   .nav-wrap>.diocese-header-mark{width:74px!important;height:74px!important;flex-basis:74px!important;margin-left:2px!important}
   .nav-wrap>#mainNav{right:78px!important}
 }
+
+
+/* Desktop header balance: larger Caritas identity, Diocese mark beside the menu, menu at far right */
+@media(min-width:761px){
+  .nav-wrap{
+    min-height:116px!important;
+    gap:14px!important;
+  }
+  .nav-wrap>.brand{
+    order:0!important;
+    flex:1 1 auto!important;
+    gap:20px!important;
+  }
+  .nav-wrap>.brand .caritas-logo{
+    width:205px!important;
+    max-width:21vw!important;
+  }
+  .nav-wrap>.brand .brand-copy{
+    flex:1 1 auto!important;
+    min-width:0!important;
+    margin-left:0!important;
+    margin-right:0!important;
+    text-align:center!important;
+    align-items:center!important;
+  }
+  .nav-wrap>.brand .brand-copy strong{
+    font-size:34px!important;
+    line-height:1.12!important;
+  }
+  .nav-wrap>.brand .brand-copy small{
+    font-size:19px!important;
+    line-height:1.25!important;
+  }
+  .nav-wrap>.diocese-header-mark{
+    order:1!important;
+    width:96px!important;
+    height:96px!important;
+    flex:0 0 96px!important;
+    margin:0 2px 0 8px!important;
+  }
+  .nav-wrap>.menu-btn{
+    order:2!important;
+    flex:0 0 50px!important;
+    width:50px!important;
+    height:50px!important;
+    margin:0!important;
+  }
+  .nav-wrap>#mainNav{
+    order:3!important;
+    right:0!important;
+  }
+}
+@media(min-width:761px) and (max-width:1100px){
+  .nav-wrap{
+    min-height:100px!important;
+    gap:9px!important;
+  }
+  .nav-wrap>.brand{gap:12px!important}
+  .nav-wrap>.brand .caritas-logo{
+    width:148px!important;
+    max-width:17vw!important;
+  }
+  .nav-wrap>.brand .brand-copy strong{font-size:24px!important}
+  .nav-wrap>.brand .brand-copy small{font-size:15px!important}
+  .nav-wrap>.diocese-header-mark{
+    width:78px!important;
+    height:78px!important;
+    flex-basis:78px!important;
+    margin-left:4px!important;
+  }
+  .nav-wrap>.menu-btn{
+    flex-basis:46px!important;
+    width:46px!important;
+    height:46px!important;
+  }
+}
