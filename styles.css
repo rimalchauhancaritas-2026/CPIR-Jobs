@@ -1887,3 +1887,64 @@ footer{
   .footer-purpose-disclaimer section{padding:12px 13px}
   .copyright{line-height:1.7}
 }
+
+
+/* Soft blue theme across homepage, candidate portal, admin portal and detail pages */
+:root{
+  --pale:#edf4fa;
+  --line:#d8e6f2;
+}
+html,body{
+  background:#edf4fa!important;
+}
+.categories-section,
+.jobs-section,
+.about,
+.youth-community-section,
+.candidate-page,
+.admin-page,
+.detail-layout{
+  background:#edf4fa!important;
+}
+/* Subtle blue accents for section separation and interactive highlights */
+.categories-section,
+.jobs-section,
+.about,
+.youth-community-section,
+.candidate-page,
+.admin-page,
+.detail-layout{
+  border-color:#d8e6f2!important;
+}
+.jobs-section h2,
+.categories-section h2,
+.about h2,
+.youth-community-section h2{
+  text-decoration-color:#3d83b8;
+}
+.site-header{
+  background:linear-gradient(112deg,#ffffff 0%,#f8fbff 48%,#edf5fc 100%)!important;
+  border-bottom:1px solid #cbddec!important;
+  box-shadow:0 5px 22px #17466b14!important;
+}
+.site-header::before{
+  background:linear-gradient(90deg,#145b91 0%,#4b9bd0 52%,#d4a64b 100%)!important;
+}
+.site-header .nav-wrap{
+  background:radial-gradient(ellipse at 50% 0%,#ffffffb8 0%,#ffffff00 68%)!important;
+}
+@media(max-width:760px){
+  .site-header .nav-wrap{
+    background:linear-gradient(100deg,#ffffffc2,#eff6fcda)!important;
+  }
+}
+/* Keep existing white cards readable against the blue page background */
+.job-card,
+.category-card,
+.candidate-card,
+.admin-card,
+.detail-card,
+.form-card,
+.profile-card{
+  border-color:#dce8f2;
+}
