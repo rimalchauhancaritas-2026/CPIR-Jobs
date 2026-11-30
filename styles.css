@@ -1078,3 +1078,18 @@ body.disclaimer-open{overflow:hidden}
     margin-left:0!important;
   }
 }
+
+
+/* Slightly enlarge the centered Caritas header identity */
+@media(min-width:1101px){
+  .nav-wrap>.brand .brand-copy strong{font-size:32px!important;line-height:1.12!important}
+  .nav-wrap>.brand .brand-copy small{font-size:19px!important;line-height:1.25!important}
+}
+@media(max-width:1100px) and (min-width:761px){
+  .nav-wrap>.brand .brand-copy strong{font-size:24px!important}
+  .nav-wrap>.brand .brand-copy small{font-size:16px!important}
+}
+@media(max-width:760px){
+  .nav-wrap>.brand .brand-copy strong{font-size:16px!important}
+  .nav-wrap>.brand .brand-copy small{font-size:12px!important}
+}
