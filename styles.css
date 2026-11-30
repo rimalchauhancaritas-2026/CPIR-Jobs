@@ -1100,16 +1100,16 @@ body.disclaimer-open{overflow:hidden}
 .footer-logo{filter:brightness(0) invert(1)!important;background:transparent!important;padding:0!important;border-radius:0!important;object-fit:contain;max-height:82px}
 
 
-/* Fix homepage footer logo contrast: keep the blue-and-black PNG on a white backing. */
+/* Footer: show the uploaded transparent Caritas logo without a backing. */
 footer .footer-brand{
   display:inline-flex!important;
   align-items:center!important;
   justify-content:flex-start!important;
   width:max-content!important;
   max-width:100%!important;
-  padding:8px 12px!important;
-  background:#fff!important;
-  border-radius:10px!important;
+  padding:0!important;
+  background:transparent!important;
+  border-radius:0!important;
 }
 footer .footer-brand .footer-logo{
   display:block!important;
