@@ -1093,3 +1093,8 @@ body.disclaimer-open{overflow:hidden}
   .nav-wrap>.brand .brand-copy strong{font-size:16px!important}
   .nav-wrap>.brand .brand-copy small{font-size:12px!important}
 }
+
+
+/* Use the transparent official Caritas PNG consistently, including on the dark footer. */
+.caritas-logo{object-fit:contain}
+.footer-logo{filter:brightness(0) invert(1)!important;background:transparent!important;padding:0!important;border-radius:0!important;object-fit:contain;max-height:82px}
