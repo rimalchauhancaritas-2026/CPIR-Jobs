@@ -1196,3 +1196,30 @@ footer .footer-brand .footer-logo{width:145px!important}
     margin:2px 0!important;
   }
 }
+
+
+/* Increase Diocese emblem visibility while preserving a balanced header fit */
+@media(min-width:1101px){
+  .nav-wrap>.diocese-header-mark{
+    width:90px!important;
+    height:90px!important;
+    flex-basis:90px!important;
+    margin-left:10px!important;
+  }
+}
+@media(max-width:1100px) and (min-width:761px){
+  .nav-wrap>.diocese-header-mark{
+    width:74px!important;
+    height:74px!important;
+    flex-basis:74px!important;
+    margin-left:8px!important;
+  }
+}
+@media(max-width:760px){
+  .nav-wrap>.diocese-header-mark{
+    width:62px!important;
+    height:62px!important;
+    flex-basis:62px!important;
+    margin:2px 0!important;
+  }
+}
