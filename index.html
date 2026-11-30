@@ -49,15 +49,18 @@
         <a href="#categories"><span class="guide-number">03</span><span><strong>Choose your path</strong><small>Government, private, NGO and more.</small></span><b>→</b></a>
         <div class="guide-location"> <span>⌖</span> Focused on Rawalpindi &amp; Islamabad</div>
       </aside>
-      <form class="search-panel" onsubmit="event.preventDefault(); filterJobs();">
-        <label class="search-field grow"><span aria-hidden="true">⌕</span><input id="keyword" type="search" placeholder="Job title, organization or keyword" aria-label="Search keyword"></label>
-        <label class="select-field"><select id="category" aria-label="Job category"><option value="">All categories</option><option>Government</option><option>Private</option><option>Newspaper</option><option>Internship</option><option>NGO / Development</option></select></label>
-        <label class="select-field"><select id="city" aria-label="City"><option value="">Both cities</option><option>Islamabad</option><option>Rawalpindi</option></select></label>
-        <label class="select-field"><select id="qualification" aria-label="Qualification"><option value="">Any qualification</option><option>Matric</option><option>Intermediate</option><option>Diploma</option><option>Bachelor's</option><option>Master's</option></select></label>
-        <button class="primary-btn" type="submit">Search Jobs <span>→</span></button>
-      </form>
+
     </div>
   </section>
+  <div class="container search-section">
+    <form class="search-panel" onsubmit="event.preventDefault(); filterJobs();">
+      <label class="search-field grow"><span aria-hidden="true">⌕</span><input id="keyword" type="search" placeholder="Job title, organization or keyword" aria-label="Search keyword"></label>
+      <label class="select-field"><select id="category" aria-label="Job category"><option value="">All categories</option><option>Government</option><option>Private</option><option>Newspaper</option><option>Internship</option><option>NGO / Development</option></select></label>
+      <label class="select-field"><select id="city" aria-label="City"><option value="">Both cities</option><option>Islamabad</option><option>Rawalpindi</option></select></label>
+      <label class="select-field"><select id="qualification" aria-label="Qualification"><option value="">Any qualification</option><option>Matric</option><option>Intermediate</option><option>Diploma</option><option>Bachelor's</option><option>Master's</option></select></label>
+      <button class="primary-btn" type="submit">Search Jobs <span>→</span></button>
+    </form>
+  </div>
   <section class="container section categories-section" id="categories">
     
     <div class="category-grid">
