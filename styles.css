@@ -1948,3 +1948,108 @@ html,body{
 .profile-card{
   border-color:#dce8f2;
 }
+
+
+/* Diocese Jobs Portal identity refresh: clearer crest and institutional hero */
+.site-header .diocese-header-mark{
+  width:116px!important;
+  height:116px!important;
+  flex:0 0 116px!important;
+  padding:3px!important;
+  filter:drop-shadow(0 4px 7px #123c5b26);
+}
+.site-header .diocese-header-mark img{
+  object-fit:contain!important;
+}
+.hero{
+  background:linear-gradient(112deg,#06294b 0%,#073f70 48%,#0b5b86 100%)!important;
+  border-bottom:4px solid #c9a45a;
+}
+.hero-landscape{
+  background:
+    radial-gradient(ellipse at 76% 24%,#83c9dc55 0%,transparent 34%),
+    radial-gradient(ellipse at 58% 100%,#c9a45a26 0%,transparent 42%),
+    linear-gradient(125deg,#06294b 0%,#084574 54%,#0b638b 100%)!important;
+}
+.hero-landscape::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  opacity:.18;
+  background:linear-gradient(115deg,transparent 0 48%,#ffffff16 48.2% 48.5%,transparent 48.7% 100%);
+  pointer-events:none;
+}
+.hero .eyebrow{
+  color:#e6c985!important;
+  letter-spacing:2px!important;
+  line-height:1.6;
+}
+.hero h1{
+  color:#fff!important;
+  text-shadow:0 3px 20px #001a3440;
+}
+.hero h1 span{
+  color:#e6c985!important;
+}
+.hero .hero-subheading{
+  color:#f4f8fc!important;
+}
+.hero-copy>p:not(.eyebrow){
+  color:#e3eff8!important;
+}
+.hero-cta-primary{
+  background:linear-gradient(135deg,#d4b16b,#b88a3d)!important;
+  color:#082f55!important;
+  box-shadow:0 8px 20px #001a3438;
+}
+.hero-cta-primary:hover{
+  background:linear-gradient(135deg,#e3c786,#c69b50)!important;
+}
+.hero-cta-secondary{
+  border-color:#e5c982!important;
+  color:#fff!important;
+  background:#ffffff12!important;
+}
+.hero-guide{
+  border-top:4px solid #c9a45a!important;
+  box-shadow:0 20px 48px #001a3448!important;
+}
+.guide-number{
+  background:#f5eddb!important;
+  color:#8b672d!important;
+}
+.guide-kicker{color:#96712f!important}
+.guide-location span{color:#a47a35!important}
+@media(max-width:760px){
+  .site-header .diocese-header-mark{
+    width:96px!important;
+    height:96px!important;
+    flex-basis:96px!important;
+    margin-left:4px!important;
+  }
+  .hero{
+    border-bottom-width:3px;
+  }
+  .hero .eyebrow{
+    max-width:95%;
+    margin-left:auto;
+    margin-right:auto;
+    font-size:9px!important;
+    letter-spacing:1.2px!important;
+  }
+  .hero h1{
+    font-size:clamp(34px,9vw,44px)!important;
+    line-height:1.08!important;
+  }
+  .hero .hero-subheading{
+    font-size:19px!important;
+    line-height:1.35!important;
+  }
+}
+@media(min-width:761px) and (max-width:1100px){
+  .site-header .diocese-header-mark{
+    width:88px!important;
+    height:88px!important;
+    flex-basis:88px!important;
+  }
+}
