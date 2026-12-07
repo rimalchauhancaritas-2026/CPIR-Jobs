@@ -2098,3 +2098,19 @@ html,body{
   .hero-landscape:before{inset:26% -12% 0;opacity:.82}
   .hero-landscape:after{inset:57% 0 0;opacity:.9}
 }
+
+
+/* Final homepage scenic banner fix: restore the landscape layer above all legacy overrides */
+.hero{
+  background:transparent!important;
+}
+.hero-landscape{
+  display:block!important;
+  background:
+    linear-gradient(90deg,rgba(3,34,58,.78) 0%,rgba(4,48,70,.48) 52%,rgba(5,55,62,.22) 100%),
+    url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2200&q=90") center 52%/cover no-repeat!important;
+}
+.hero-landscape:before,
+.hero-landscape:after{
+  display:none!important;
+}
