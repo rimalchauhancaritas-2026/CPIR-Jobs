@@ -19,6 +19,17 @@
 </section>
 <section id="candidateRecoveryPanel" class="info-card hidden"><h2>Set a new password</h2><form id="candidateRecoveryForm" class="admin-form"><label>New password (at least 8 characters)<input id="candidateNewPassword" type="password" minlength="8" required autocomplete="new-password"></label><button class="primary-btn" type="submit">Save new password</button><p id="candidateRecoveryMessage" role="status"></p></form></section>
 <section id="candidateDashboard" class="info-card hidden"><div class="section-heading"><div><p class="eyebrow">CANDIDATE DASHBOARD</p><h2>My Candidate Profile</h2><p id="candidateEmail"></p></div><button class="secondary-btn" id="candidateSignOut">Sign out</button></div>
+<section class="cv-section" id="candidatePasswordSection">
+ <div class="cv-section-heading"><span>01</span><div><h3>Account security</h3><p>Change the password you use to sign in to your candidate account.</p></div></div>
+ <form id="candidateChangePasswordForm" class="admin-form">
+  <div class="form-grid">
+   <label>New password (at least 8 characters)<input id="candidateChangePassword" type="password" minlength="8" autocomplete="new-password" required></label>
+   <label>Confirm new password<input id="candidateConfirmPassword" type="password" minlength="8" autocomplete="new-password" required></label>
+  </div>
+  <div class="admin-actions"><button type="submit" class="primary-btn" id="candidateChangePasswordBtn">Update password</button></div>
+  <p id="candidateChangePasswordMessage" role="status"></p>
+ </form>
+</section>
 <section class="cv-section account-photo-section" id="accountPhotoSection"><div class="cv-section-heading"><span>01</span><div><h3>Account profile photograph</h3><p>This is the photograph shown beside your Profile link on the main website. It is separate from the photograph you may add to your CV.</p></div></div><div class="photo-upload-panel"><div class="photo-preview-wrap"><img id="accountPhotoPreview" alt="Account profile photograph preview" class="photo-preview hidden"><div id="accountPhotoPlaceholder" class="photo-placeholder">Account photo</div></div><div class="photo-upload-controls"><label for="accountPhotoInput">Upload account photograph<input id="accountPhotoInput" type="file" accept="image/jpeg,image/png"></label><small>JPG, PNG or WebP · Maximum 3 MB · Freeform crop and zoom controls</small><button type="button" class="secondary-btn" id="saveAccountPhoto">Save profile photograph</button><button type="button" class="secondary-btn" id="removeAccountPhoto" disabled>Remove profile photograph</button><p id="accountPhotoMessage" role="status"></p></div></div></section><section id="cvChoiceScreen" class="cv-choice-screen" aria-labelledby="cvChoiceTitle">
   <div class="cv-choice-heading"><p class="eyebrow">CHOOSE YOUR CV OPTION</p><h3 id="cvChoiceTitle">How would you like to prepare your CV?</h3><p>Select one option to continue. Each option has its own separate workspace.</p></div>
   <div class="cv-choice-grid">

@@ -128,7 +128,19 @@
 <button type="button" class="admin-tab" role="tab" aria-selected="false" data-admin-tab="users">Registered Users</button>
 <button type="button" class="admin-tab" role="tab" aria-selected="false" data-admin-tab="contact">Contact Us</button>
 <button type="button" class="admin-tab" role="tab" aria-selected="false" data-admin-tab="collector">Smart Job Collector</button><button type="button" class="admin-tab" role="tab" aria-selected="false" data-admin-tab="subadmins" id="subAdminsTab" hidden>Sub-Admins</button>
-</nav><div class="admin-tab-panel active" data-admin-panel="home"><section class="info-card admin-profile-card" id="adminProfileCard"><div class="admin-profile-heading"><div><p class="eyebrow">YOUR ACCOUNT</p><h2>Administrator Profile</h2><p>Your personal photo is private to your login. The saved public Admin Login photo is displayed on the homepage.</p></div><div class="admin-profile-photo-wrap"><img id="adminPhotoPreview" class="hidden" alt="Administrator profile photograph"><span id="adminPhotoPlaceholder" aria-hidden="true">👤</span></div></div><div class="admin-profile-controls"><div id="adminPhotoUploadControls"><label for="adminPhotoInput">Choose profile photograph<input id="adminPhotoInput" type="file" accept="image/jpeg,image/png,image/webp"></label><small>No fixed file-size limit. You can freely adjust the crop and face position.</small><div class="admin-actions"><button type="button" class="primary-btn hidden" id="saveAdminPhotoBtn">Save photograph</button></div></div><div class="admin-actions"><button type="button" class="secondary-btn hidden" id="editAdminPhotoBtn">Change photograph</button><button type="button" class="secondary-btn hidden" id="removeAdminPhotoBtn">Remove photograph</button></div><p id="adminPhotoMessage" role="status"></p></div></section><section class="info-card" id="excelImportPanel" style="margin:1rem auto 2rem;max-width:900px;padding:1.5rem">
+</nav><div class="admin-tab-panel active" data-admin-panel="home"><section class="info-card admin-profile-card" id="adminProfileCard"><div class="admin-profile-heading"><div><p class="eyebrow">YOUR ACCOUNT</p><h2>Administrator Profile</h2><p>Your personal photo is private to your login. The saved public Admin Login photo is displayed on the homepage.</p></div><div class="admin-profile-photo-wrap"><img id="adminPhotoPreview" class="hidden" alt="Administrator profile photograph"><span id="adminPhotoPlaceholder" aria-hidden="true">👤</span></div></div><div class="admin-profile-controls"><div id="adminPhotoUploadControls"><label for="adminPhotoInput">Choose profile photograph<input id="adminPhotoInput" type="file" accept="image/jpeg,image/png,image/webp"></label><small>No fixed file-size limit. You can freely adjust the crop and face position.</small><div class="admin-actions"><button type="button" class="primary-btn hidden" id="saveAdminPhotoBtn">Save photograph</button></div></div><div class="admin-actions"><button type="button" class="secondary-btn hidden" id="editAdminPhotoBtn">Change photograph</button><button type="button" class="secondary-btn hidden" id="removeAdminPhotoBtn">Remove photograph</button></div><p id="adminPhotoMessage" role="status"></p></div></section>
+<section class="source-workflow" id="adminPasswordSection" style="margin-top:18px;grid-column:1/-1">
+ <h3>Change administrator password</h3>
+ <p>Update the password for your signed-in administrator account. Use at least 12 characters.</p>
+ <form id="adminChangePasswordForm" class="admin-form">
+  <div class="form-grid">
+   <label>New password<input id="adminChangePassword" type="password" minlength="12" autocomplete="new-password" required></label>
+   <label>Confirm new password<input id="adminConfirmPassword" type="password" minlength="12" autocomplete="new-password" required></label>
+  </div>
+  <div class="admin-actions"><button type="submit" class="primary-btn" id="adminChangePasswordBtn">Update password</button></div>
+  <p id="adminChangePasswordMessage" role="status"></p>
+ </form>
+</section><section class="info-card" id="excelImportPanel" style="margin:1rem auto 2rem;max-width:900px;padding:1.5rem">
 <h2>Import jobs from Excel</h2>
 <p>Upload an Excel workbook with a sheet named <strong>Jobs</strong>. Use one row per vacancy. Imported listings are saved as <strong>Draft</strong> so you can verify them before publishing.</p>
 <div class="admin-actions" style="margin:1rem 0"><button class="secondary-btn" type="button" id="downloadExcelTemplate">Download Excel template</button><label class="secondary-btn" for="jobsExcelFile" style="cursor:pointer">Choose Excel file</label><input id="jobsExcelFile" type="file" accept=".xlsx,.xls" style="max-width:240px"></div>
@@ -140,9 +152,26 @@
 <div class="admin-tab-panel" data-admin-panel="collector"><section class="info-card" id="smartCollectorPanel" style="margin:1rem auto 2rem;max-width:900px;padding:1.5rem">
  <div class="section-heading"><div><p class="eyebrow">AUTOMATED COLLECTION WORKSPACE</p><h2>Smart Job Collector</h2><p>Approved source feeds will place matching vacancies here for Caritas review. No vacancy is published automatically.</p></div></div>
  <div class="source-notice"><strong>Collection rules:</strong> Local Rawalpindi/Islamabad jobs, international/overseas vacancies, and remote roles with clearly stated eligibility. Expired vacancies and duplicates are excluded or flagged. Each listing must retain its original source link. A daily scheduled collector will only be activated for sources that provide an approved API, RSS/feed, employer feed, email alert, or written permission. Sample records are clearly marked and can never be moved into live Draft jobs.</div>
- <div class="source-workflow"><h3>Source Registry</h3><p>Manage each provider's approved connection here. Mark a source as <strong>Approved</strong> only after written permission or a clearly permitted API/feed is confirmed. Enabling a source does not start collection until a server-side connector is built and tested.</p></div>
- <div id="collectorSourcesList" class="source-grid"><p>Loading registered sources…</p></div>
- <div class="source-actions"><button class="secondary-btn" type="button" id="loadCollectorSamples">Load sample vacancies (test only)</button><button class="secondary-btn" type="button" id="refreshFetchedJobs">Refresh fetched jobs</button><button class="secondary-btn" type="button" id="downloadFetchedSelected" disabled>Download selected as Excel</button><button class="primary-btn" type="button" id="reviewFetchedSelected" disabled>Move selected to Draft jobs</button></div>
+ <div class="source-workflow" style="margin:14px 0">
+  <h3>Currently fetching jobs</h3>
+  <div class="source-grid">
+   <article class="source-card"><h3>Jobicy</h3><p>Automatic source collection is active. New vacancies are sent to the review queue.</p><span class="status-pill">Active source</span></article>
+   <article class="source-card"><h3>SkillzDunya</h3><p>Automatic source collection is active. New vacancies are sent to the review queue.</p><span class="status-pill">Active source</span></article>
+  </div>
+  <p class="source-footnote">The scheduled collector runs daily at 6:00 AM Pakistan time. Fetched vacancies are not published automatically.</p>
+ </div>
+ <div class="source-actions">
+  <button class="secondary-btn" type="button" id="refreshFetchedJobs">Refresh fetched jobs</button>
+  <button class="secondary-btn" type="button" id="downloadFetchedSelected" disabled>Download selected as Excel</button>
+  <button class="primary-btn" type="button" id="reviewFetchedSelected" disabled>Move selected to Draft jobs</button>
+ </div>
+ <details class="source-workflow" style="margin-top:16px">
+  <summary style="cursor:pointer;font-weight:800;color:#123d61">Future source integrations and test tools</summary>
+  <p>Additional providers and sample-data tools are kept here while permissions, grants or approved feeds are pending. They can be brought back into the main workspace when ready.</p>
+  <button class="secondary-btn" type="button" id="loadCollectorSamples">Load sample vacancies (test only)</button>
+  <div class="source-workflow"><h3>Source Registry</h3><p>Manage provider connections here. Enable a source only after written permission or a clearly permitted API/feed is confirmed and its connector has been tested.</p></div>
+  <div id="collectorSourcesList" class="source-grid"><p>Loading registered sources…</p></div>
+ </details>
  <p id="fetchedJobsMessage" role="status"></p>
  <div id="fetchedJobsList"><p>Fetched vacancies will appear here after an approved source connector is activated.</p></div>
  <p class="source-footnote">The review queue is separate from public jobs. Missing posting dates or deadlines must be checked against the original advertisement before approval. Daily collection requires a server-side schedule; this page alone cannot run while the browser is closed.</p>
