@@ -306,8 +306,9 @@ footer{background:#082f57;padding-top:22px}
   min-height:0!important;
   padding:64px 0 42px!important;
   background:
-    linear-gradient(90deg,rgba(3,36,66,.82) 0%,rgba(4,55,91,.67) 52%,rgba(5,62,92,.48) 100%),
-    var(--portal-scenic) center 48%/cover no-repeat!important;
+    linear-gradient(90deg,rgba(3,34,58,.86) 0%,rgba(4,48,70,.67) 47%,rgba(5,55,62,.30) 100%),
+    linear-gradient(0deg,rgba(2,29,35,.34),transparent 58%),
+    url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2200&q=90") center 52%/cover no-repeat!important;
   color:#fff;
 }
 .hero-landscape{display:none!important}
