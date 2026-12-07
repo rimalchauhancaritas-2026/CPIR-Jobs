@@ -164,6 +164,20 @@ $("subAdminPasswordForm")?.addEventListener("submit",async e=>{
  }catch(error){msg("subAdminPasswordMessage",error.message||"Could not update the password. Please try again.");}
  finally{button.disabled=false;}
 });
+$("adminChangePasswordForm")?.addEventListener("submit",async e=>{
+ e.preventDefault();
+ const password=$("adminChangePassword").value,confirmPassword=$("adminConfirmPassword").value;
+ if(password.length<12){msg("adminChangePasswordMessage","Use at least 12 characters.");return;}
+ if(password!==confirmPassword){msg("adminChangePasswordMessage","The passwords do not match.");return;}
+ const button=$("adminChangePasswordBtn");button.disabled=true;msg("adminChangePasswordMessage","Updating password…");
+ try{
+  const {error}=await client.auth.updateUser({password});
+  if(error)throw error;
+  $("adminChangePasswordForm").reset();
+  msg("adminChangePasswordMessage","Your administrator password has been changed successfully.");
+ }catch(error){msg("adminChangePasswordMessage",error.message||"Could not update the password. Please try again.");}
+ finally{button.disabled=false;}
+});
 $('loginForm').addEventListener('submit',async e=>{e.preventDefault();msg('loginMessage','Signing in…');try{const {error}=await client.auth.signInWithPassword({email:val('email'),password:$('password').value});msg('loginMessage',error?error.message:'Signed in.');if(!error)await checkSession();}catch(error){msg('loginMessage','Could not connect to the login service. Check your internet connection and try again. If it continues, contact the website administrator.');console.error('Admin sign-in connection error:',error);}});$('signOutBtn').addEventListener('click',async()=>{stopAdminIdleTimer();await client.auth.signOut();});$('clearFormBtn').addEventListener('click',clearForm);$('refreshBtn').addEventListener('click',loadAdminJobs);$('showAllJobs').addEventListener('click',()=>{$('adminJobs').classList.remove('hidden');$('expiredAdminJobs').classList.add('hidden');});$('showExpiredJobs').addEventListener('click',()=>{$('adminJobs').classList.add('hidden');$('expiredAdminJobs').classList.remove('hidden');});
 function clearForm(){editingId=null;$('jobForm').reset();$('editId').value='';if($('fDescriptionEditor'))$('fDescriptionEditor').innerHTML='';msg('formMessage','');}
 function normalizeDuplicateUrl(value){try{const u=new URL(String(value||'').trim());u.hash='';u.search='';return u.toString().replace(/\/$/,'').toLowerCase();}catch{return String(value||'').trim().replace(/\/$/,'').toLowerCase();}}
