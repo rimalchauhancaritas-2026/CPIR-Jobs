@@ -2114,3 +2114,7 @@ html,body{
 .hero-landscape:after{
   display:none!important;
 }
+
+
+/* Dedicated Diocese Jobs shortcut below the homepage search bar */
+.diocese-jobs-shortcut{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:16px;margin-bottom:4px;padding:16px 20px;border:1px solid #c9dceb;border-left:4px solid #b88a3d;border-radius:14px;background:linear-gradient(110deg,#fff 0%,#f2f8fc 100%);box-shadow:0 5px 18px #123c5b0d}.diocese-jobs-shortcut-copy{display:flex;flex-direction:column;gap:4px;min-width:0}.diocese-jobs-shortcut-copy strong{color:#082f55;font-size:18px;font-weight:800}.diocese-jobs-shortcut-copy span{color:#61758a;font-size:13px;line-height:1.45}.diocese-jobs-button{flex:0 0 auto;padding:11px 17px;border:1px solid #b88a3d;border-radius:9px;background:#f6eddb;color:#654b20;font-size:13px;font-weight:800;cursor:pointer}.diocese-jobs-button:hover,.diocese-jobs-button[aria-pressed="true"]{background:#b88a3d;color:#fff}.diocese-job-badge{display:inline-flex;align-items:center;padding:5px 9px;border-radius:999px;background:#f6eddb;color:#765621;font-size:11px;font-weight:800}@media(max-width:620px){.diocese-jobs-shortcut{align-items:stretch;flex-direction:column;gap:12px;padding:14px}.diocese-jobs-button{width:100%}}
