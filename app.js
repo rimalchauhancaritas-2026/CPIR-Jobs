@@ -95,27 +95,28 @@ function renderJobDescription(value){
 }
 
 
-// Show the visitor disclaimer once per browser, on the first homepage visit.
+// Show the visitor disclaimer on first visit and again after 24 hours.
 function initFirstVisitDisclaimer(){
   const popup=document.getElementById('firstVisitDisclaimer');
   const accept=document.getElementById('acceptDisclaimer');
   if(!popup||!accept)return;
-  const storageKey='cpirJobsDisclaimerAcknowledged_v1';
-  let acknowledged=false;
-  try{acknowledged=localStorage.getItem(storageKey)==='yes';}catch(_error){}
-  if(acknowledged)return;
+  const storageKey='cpirJobsDisclaimerAcknowledgedAt_v2';
+  const reminderInterval=24*60*60*1000;
+  let acknowledgedAt=0;
+  try{acknowledgedAt=Number(localStorage.getItem(storageKey))||0;}catch(_error){}
+  if(acknowledgedAt && Date.now()-acknowledgedAt<reminderInterval)return;
   popup.hidden=false;
   document.body.classList.add('disclaimer-open');
   accept.focus();
   accept.addEventListener('click',()=>{
-    try{localStorage.setItem(storageKey,'yes');}catch(_error){}
+    try{localStorage.setItem(storageKey,String(Date.now()));}catch(_error){}
     popup.hidden=true;
     document.body.classList.remove('disclaimer-open');
   });
   document.getElementById('popupFullDisclaimerLink')?.addEventListener('click',()=>{
     popup.hidden=true;
     document.body.classList.remove('disclaimer-open');
-    // Keep the notice acknowledged only after the visitor presses Continue.
+    // The 24-hour acknowledgement period begins only when Continue is pressed.
   });
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initFirstVisitDisclaimer);
