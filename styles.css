@@ -2118,3 +2118,65 @@ html,body{
 
 .icon-gold{background:#b88a3d;color:#fff!important}
 .diocese-job-badge{display:inline-flex;align-items:center;padding:5px 9px;border-radius:999px;background:#f6eddb;color:#765621;font-size:11px;font-weight:800}
+
+
+/* Mobile header: reduce the Diocese crest and keep the full header within the viewport */
+@media(max-width:760px){
+  .site-header .diocese-header-mark,
+  .nav-wrap>.diocese-header-mark{
+    width:54px!important;
+    height:54px!important;
+    flex:0 0 54px!important;
+    min-width:54px!important;
+    margin:0 2px 0 4px!important;
+    padding:0!important;
+  }
+  .site-header .diocese-header-mark img{
+    width:100%!important;
+    height:100%!important;
+    object-fit:contain!important;
+  }
+  .nav-wrap{
+    min-height:76px!important;
+    gap:6px!important;
+    flex-wrap:nowrap!important;
+    overflow:visible!important;
+  }
+  .nav-wrap>.brand{
+    flex:1 1 0!important;
+    min-width:0!important;
+    max-width:none!important;
+    gap:6px!important;
+  }
+  .nav-wrap>.brand .caritas-logo{
+    width:56px!important;
+    max-width:56px!important;
+    flex:0 0 56px!important;
+  }
+  .nav-wrap>.brand .brand-copy{
+    position:static!important;
+    transform:none!important;
+    width:auto!important;
+    max-width:none!important;
+    min-width:0!important;
+    text-align:left!important;
+    align-items:flex-start!important;
+  }
+  .nav-wrap>.brand .brand-copy strong{
+    font-size:12px!important;
+    line-height:1.15!important;
+    white-space:normal!important;
+  }
+  .nav-wrap>.brand .brand-copy small{
+    font-size:10px!important;
+    line-height:1.2!important;
+    white-space:normal!important;
+  }
+  .nav-wrap>.menu-btn{
+    flex:0 0 42px!important;
+    width:42px!important;
+    height:42px!important;
+    margin:0!important;
+    padding:8px!important;
+  }
+}
