@@ -137,7 +137,7 @@ function initAccountPhotoControls(){
 function openAccountPhotoCrop(e){
  const file=e.target.files?.[0];if(!file)return;
  if(!['image/jpeg','image/png','image/webp'].includes(file.type)){say('accountPhotoMessage','Please choose a JPG, PNG or WebP image.');$('accountPhotoInput').value='';return;}
- if(file.size>3*1024*1024){say('accountPhotoMessage','The photograph must be smaller than 3 MB.');$('accountPhotoInput').value='';return;}
+ if(file.size>2*1024*1024){say('accountPhotoMessage','The photograph must be no larger than 2 MB.');$('accountPhotoInput').value='';return;}
  if(!window.Cropper){say('accountPhotoMessage','The photo editor could not load. Please refresh and try again.');$('accountPhotoInput').value='';return;}
  if(accountPhotoObjectUrl)URL.revokeObjectURL(accountPhotoObjectUrl);
  accountPhotoObjectUrl=URL.createObjectURL(file);
@@ -152,9 +152,9 @@ function openAccountPhotoCrop(e){
 function closeAccountPhotoCrop(){$('accountCropModal').classList.add('hidden');if(accountPhotoCropper){accountPhotoCropper.destroy();accountPhotoCropper=null;}if(accountPhotoObjectUrl){URL.revokeObjectURL(accountPhotoObjectUrl);accountPhotoObjectUrl=null;}}
 function applyAccountPhotoCrop(){
  if(!accountPhotoCropper)return;
- const canvas=accountPhotoCropper.getCroppedCanvas({maxWidth:2400,maxHeight:2400,imageSmoothingEnabled:true,imageSmoothingQuality:'high'});
+ const canvas=accountPhotoCropper.getCroppedCanvas({maxWidth:1600,maxHeight:1600,imageSmoothingEnabled:true,imageSmoothingQuality:'high'});
  if(!canvas){say('accountPhotoMessage','Could not crop this photograph. Please try again.');return;}
- canvas.toBlob(blob=>{if(!blob){say('accountPhotoMessage','Could not prepare this photograph.');return;}accountPhotoBlob=blob;setAccountPhotoPreview(URL.createObjectURL(blob));$('saveAccountPhoto').disabled=false;closeAccountPhotoCrop();say('accountPhotoMessage','Photo crop ready. Review it and click Save profile photograph.');},'image/jpeg',.92);
+ canvasToPhotoBlob(canvas).then(blob=>{if(!blob){say('accountPhotoMessage','Could not prepare this photograph.');return;}accountPhotoBlob=blob;setAccountPhotoPreview(URL.createObjectURL(blob));$('saveAccountPhoto').disabled=false;closeAccountPhotoCrop();say('accountPhotoMessage','Photo cropped and compressed. Review it and click Save profile photograph.');});
 }
 function setAccountPhotoPreview(src){const img=$('accountPhotoPreview'),placeholder=$('accountPhotoPlaceholder');if(!img||!placeholder)return;if(src){img.src=src;img.classList.remove('hidden');placeholder.classList.add('hidden');}else{img.removeAttribute('src');img.classList.add('hidden');placeholder.classList.remove('hidden');}if($('removeAccountPhoto'))$('removeAccountPhoto').disabled=!src;setCandidateNavPhoto(src);}
 async function loadAccountPhoto(user){const path=user?.user_metadata?.account_photo_path;if(!path){setAccountPhotoPreview(null);return;}const {data,error}=await client.storage.from('candidate-photos').createSignedUrl(path,3600);if(error){say('accountPhotoMessage','Saved account photograph could not be loaded.');setAccountPhotoPreview(null);return;}setAccountPhotoPreview(data.signedUrl);}
@@ -171,15 +171,16 @@ function openPhotoCrop(e){
  const file=e.target.files?.[0];e.target.value='';
  if(!file)return;
  if(!['image/jpeg','image/png'].includes(file.type)){say('photoMessage','Please choose a JPG or PNG photograph.');return;}
- if(file.size>3*1024*1024){say('photoMessage','The photograph must be smaller than 3 MB.');return;}
+ if(file.size>2*1024*1024){say('photoMessage','The photograph must be no larger than 2 MB.');return;}
  if(!window.Cropper){say('photoMessage','The photo editor could not load. Please refresh and try again.');return;}
  const reader=new FileReader();reader.onload=()=>{$('cropImage').src=reader.result;$('cropModal').classList.remove('hidden');if(cropper){cropper.destroy();cropper=null;}
  cropper=new Cropper($('cropImage'),{aspectRatio:NaN,viewMode:1,dragMode:'move',autoCropArea:.88, responsive:true,background:false,zoomOnWheel:true, movable:true,rotatable:false,scalable:false});};reader.readAsDataURL(file);
 }
 function closeCrop(){$('cropModal').classList.add('hidden');if(cropper){cropper.destroy();cropper=null;}}
 function applyCrop(){if(!cropper)return;const canvas=cropper.getCroppedCanvas({maxWidth:1200,maxHeight:1200,fillColor:'#ffffff',imageSmoothingEnabled:true,imageSmoothingQuality:'high'});if(!canvas){say('photoMessage','Could not crop this image. Please try another photograph.');return;}
- photoDataUrl=canvas.toDataURL('image/jpeg',.88);removePhotoRequested=false;setPhotoPreview(photoDataUrl);say('photoMessage','Photograph cropped. Save your CV to keep the changes.');closeCrop();}
+ canvasToPhotoBlob(canvas).then(async blob=>{if(!blob){say('photoMessage','Could not prepare this photograph. Please try again.');return;}photoDataUrl=await blobToDataUrl(blob);removePhotoRequested=false;setPhotoPreview(photoDataUrl);say('photoMessage','Photograph cropped and compressed. Save your CV to keep the changes.');closeCrop();});}
 function removePhoto(){photoDataUrl=null;removePhotoRequested=true;setPhotoPreview(null);say('photoMessage','Photograph will be removed when you save your CV.');}
+function canvasToPhotoBlob(canvas){return new Promise(resolve=>{const qualities=[.82,.72,.62,.52];const encode=index=>canvas.toBlob(blob=>{if(!blob)return resolve(null);if(blob.size<=1.8*1024*1024||index===qualities.length-1)return resolve(blob);encode(index+1);},'image/jpeg',qualities[index]);encode(0);});}
 function dataUrlToBlob(dataUrl){const parts=dataUrl.split(','),mime=parts[0].match(/:(.*?);/)[1],binary=atob(parts[1]),bytes=new Uint8Array(binary.length);for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);return new Blob([bytes],{type:mime});}
 function blobToDataUrl(blob){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob);});}
 async function saveCv(e){e.preventDefault();if(!currentUser)return;
