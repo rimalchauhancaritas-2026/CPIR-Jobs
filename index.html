@@ -61,10 +61,6 @@
       <button class="primary-btn" type="submit">Search Jobs <span>→</span></button>
     </form>
   </div>
-  <div class="container diocese-jobs-shortcut" aria-label="Diocese job listings">
-    <div class="diocese-jobs-shortcut-copy"><strong>Diocese Jobs</strong><span>Vacancies from Diocese churches, departments and institutions</span></div>
-    <button type="button" id="dioceseJobsShortcut" class="diocese-jobs-button" aria-pressed="false" onclick="filterDioceseJobs()">Explore Diocese Jobs →</button>
-  </div>
   <section class="container section categories-section" id="categories">
     
     <div class="category-grid">
@@ -75,6 +71,7 @@
       <button class="category-card" onclick="quickFilter('NGO / Development')"><span class="category-icon icon-teal">♡</span><b>NGO / Development</b><small>Make a difference</small></button>
       <button class="category-card" onclick="quickCity('Rawalpindi')"><span class="category-icon icon-red">⌖</span><b>Rawalpindi Jobs</b><small>Opportunities in the city</small></button>
       <button class="category-card" onclick="quickCity('Islamabad')"><span class="category-icon icon-navy">⌖</span><b>Islamabad Jobs</b><small>Opportunities in the capital</small></button>
+      <button class="category-card" onclick="filterDioceseJobs()"><span class="category-icon icon-gold">✝</span><b>Diocese Jobs</b><small>Churches &amp; Diocese institutions</small></button>
     </div>
   </section>
 
