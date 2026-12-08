@@ -2180,3 +2180,58 @@ html,body{
     padding:8px!important;
   }
 }
+
+
+/* Balance the portal title centrally between the two organization logos on mobile */
+@media(max-width:760px){
+  .nav-wrap{
+    display:flex!important;
+    align-items:center!important;
+    gap:5px!important;
+  }
+  .nav-wrap>.brand{
+    order:1!important;
+    display:grid!important;
+    grid-template-columns:56px minmax(0,1fr)!important;
+    align-items:center!important;
+    flex:1 1 0!important;
+    width:auto!important;
+    min-width:0!important;
+    gap:5px!important;
+  }
+  .nav-wrap>.brand .caritas-logo{
+    grid-column:1!important;
+    width:56px!important;
+    max-width:56px!important;
+    height:auto!important;
+    justify-self:start!important;
+  }
+  .nav-wrap>.brand .brand-copy{
+    grid-column:2!important;
+    width:100%!important;
+    min-width:0!important;
+    text-align:center!important;
+    align-items:center!important;
+    justify-content:center!important;
+  }
+  .nav-wrap>.brand .brand-copy strong,
+  .nav-wrap>.brand .brand-copy small{
+    width:100%!important;
+    text-align:center!important;
+    overflow-wrap:anywhere!important;
+  }
+  .nav-wrap>.diocese-header-mark{
+    order:2!important;
+    margin:0 2px!important;
+    width:54px!important;
+    height:54px!important;
+    flex:0 0 54px!important;
+  }
+  .nav-wrap>.menu-btn{
+    order:3!important;
+    flex:0 0 38px!important;
+    width:38px!important;
+    height:42px!important;
+    margin:0!important;
+  }
+}
